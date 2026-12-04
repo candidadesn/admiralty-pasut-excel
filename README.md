@@ -1,74 +1,76 @@
-# Admiralty Pasut Excel — Analisis Harmonik Pasang Surut 15 & 29 Piantan
+# Admiralty Tidal Analysis in Excel — 15- and 29-Day Records
 
-Dua workbook Excel siap pakai untuk menghitung **konstanta harmonik pasang surut metode Admiralty** dari data pengamatan muka air per jam, lengkap dengan QC data, datum pasut, validasi, dan prediksi.
+Two ready-to-use Excel workbooks that compute **tidal harmonic constants with the Admiralty method** from hourly water-level observations, including data QC, tidal datums, validation and prediction.
 
-Dibuat dan diuji oleh **Candida Aulia De Silva Nusantara, S.T., M.T.**, Laboratorium Geomarin, Departemen Teknik Geomatika ITS.
-Untuk mata kuliah/praktikum Pemodelan Hidrodinamika, Oseanografi Fisik, dan Survei Hidrografi.
+Developed and tested by **Candida Aulia De Silva Nusantara, S.T., M.T.**, Geomarine Laboratory, Department of Geomatics Engineering, Institut Teknologi Sepuluh Nopember (ITS).
+Used in the courses Hydrodynamic Modelling, Physical Oceanography and Hydrographic Surveying.
 
-| File | Panjang data | Jumlah bacaan |
-|---|---|---|
-| `Admiralty_15_Piantan.xlsx` | 15 hari | 15 × 24 = 360 bacaan per jam |
-| `Admiralty_29_Piantan.xlsx` | 29 hari | 29 × 24 = 696 bacaan per jam |
+| File | Language | Record length | Hourly readings |
+|---|---|---|---|
+| `Admiralty_15_Days.xlsx` | English | 15 days | 15 × 24 = 360 |
+| `Admiralty_29_Days.xlsx` | English | 29 days | 29 × 24 = 696 |
+| `Admiralty_15_Piantan.xlsx` | Indonesian | 15 days | 15 × 24 = 360 |
+| `Admiralty_29_Piantan.xlsx` | Indonesian | 29 days | 29 × 24 = 696 |
 
-Data 29 piantan memberi hasil yang lebih teliti daripada 15 piantan.
+The English and Indonesian versions contain the same formulas and give identical results. The 29-day version gives more reliable constants than the 15-day version.
 
-## Fitur
+## Features
 
-**1. Input data & metadata (`1_Input`)**
-- Isi lokasi, instrumen, satuan (cm/m/mm), dan zona waktu (UTC + jam).
-- Tanggal awal pengamatan dipilih lewat dropdown (hari, bulan, tahun); hari tengah (epoch) dihitung otomatis.
-- Tabel Skema 1: baris = hari, kolom = jam 00–23, tinggal *paste values*.
+**1. Data input & metadata (`1_Input`)**
+- Location, instrument, unit (cm/m/mm) and time zone (UTC + hours).
+- The first observation date is picked from drop-down lists (day, month, year); the middle day (epoch) is computed automatically.
+- Scheme 1 table: rows = days, columns = hours 00–23, just *paste values*.
 
-**2. QC data otomatis**
-- Menghitung sel kosong, sel bukan angka, dan lonjakan (spike) antar-jam.
-- Sel kosong/bukan angka ditandai merah, lonjakan ditandai oranye.
-- Status berbunyi **DATA LENGKAP & SIAP DIHITUNG** setelah data bersih dan QC manual dikonfirmasi.
+**2. Automatic data QC**
+- Counts empty cells, non-numeric cells and hour-to-hour spikes.
+- Empty/non-numeric cells are highlighted red, spikes orange.
+- The status reads **DATA COMPLETE & READY TO COMPUTE** once the data are clean and manual QC is confirmed.
 
-**3. Tabel Admiralty (`2_Tabel`)**
-- Tabel 1 (bobot jam), Tabel 2 (bobot hari), dan Tabel 3 (koefisien pemisah konstituen, termasuk P dan p).
+**3. Admiralty tables (`2_Tables`)**
+- Table 1 (hour weights), Table 2 (day weights) and Table 3 (constituent separation coefficients, including P and p).
 
-**4. Perhitungan otomatis (`3_Hitung`)**
-- Skema 3: jumlah harian X0, X1, Y1, X2, Y2, X4, Y4.
-- Skema 4: 17 nilai penyaring F dari bobot hari.
-- Skema 5 & 6: Pr cos r dan Pr sin r tiap konstituen.
-- Skema 7: Pr dan r (atan2, kuadran otomatis 0–360°).
-- Skema 9: argumen astronomi hari tengah (T, s, h, p, N) → f, u, V, serta koreksi satelit w dan (1+W) untuk S2, K1, N2.
-- Skema 8: g = (V+u+w+p+r) mod 360 dan A = Pr / (P·f·(1+W)).
+**4. Automatic computation (`3_Compute`)**
+- Scheme 3: daily sums X0, X1, Y1, X2, Y2, X4, Y4.
+- Scheme 4: 17 filter values F from the day weights.
+- Schemes 5 & 6: Pr cos r and Pr sin r for each constituent.
+- Scheme 7: Pr and r (atan2, automatic quadrant 0–360°).
+- Scheme 9: astronomical arguments for the middle day (T, s, h, p, N) → f, u, V, plus satellite corrections w and (1+W) for S2, K1, N2.
+- Scheme 8: g = (V+u+w+p+r) mod 360 and A = Pr / (P·f·(1+W)).
 
-**5. Hasil (`4_Hasil`)**
-- Konstanta harmonik (amplitudo A dan fase g) untuk **S0, M2, S2, N2, K1, O1, M4, MS4**, ditambah **K2** (0,272·S2) dan **P1** (0,331·K1).
-- MSL (S0) terhadap nol palem.
-- Bilangan Formzahl F = (K1+O1)/(M2+S2) dan tipe pasut.
-- Datum pasut menurut IHO S-32: HAT, MHWS, MHWN, MSL, MLWN, MLWS, LAT.
+**5. Results (`4_Results`)**
+- Harmonic constants (amplitude A and phase g) for **S0, M2, S2, N2, K1, O1, M4, MS4**, plus **K2** (0.272·S2) and **P1** (0.331·K1).
+- MSL (S0) relative to the staff zero.
+- Formzahl number F = (K1+O1)/(M2+S2) and tidal type.
+- Tidal datums following IHO S-32: HAT, MHWS, MHWN, MSL, MLWN, MLWS, LAT.
 
-**6. Prediksi pasut (`5_Prediksi`)**
-- Pilih waktu mulai lewat dropdown (hari, bulan, tahun, jam, menit).
-- Atur durasi (maks. 3.600 hari), interval (1–1.440 menit), dan acuan tinggi (nol palem / MSL / LAT).
-- Ringkasan otomatis: tinggi & waktu maksimum/minimum, rata-rata, dan RMSE terhadap pengamatan yang tumpang tindih, beserta grafik.
-- f, u, V dihitung per blok 30 hari agar tetap sah untuk prediksi panjang.
+**6. Tide prediction (`5_Prediction`)**
+- Start time picked from drop-downs (day, month, year, hour, minute).
+- Adjustable duration (max. 3,600 days), interval (1–1,440 minutes) and height reference (staff zero / MSL / LAT).
+- Automatic summary: maximum/minimum height and time, mean, and RMSE against overlapping observations, with a chart.
+- f, u and V are computed per 30-day block so long predictions remain valid.
 
-**7. Validasi (`6_Validasi`)**
-- Rekonstruksi muka air dari 9 konstituen dan perbandingan dengan data: residu, RMSE, simpangan baku, dan variansi yang dijelaskan.
+**7. Validation (`6_Validation`)**
+- Water level reconstructed from 9 constituents and compared with the data: residuals, RMSE, standard deviation and explained variance.
 
 **8. HAT & LAT (`7_HAT-LAT`)**
-- Prediksi per jam selama 6.800 hari (± 18,6 tahun, satu siklus nodal), dihaluskan tiap menit di sekitar puncak, untuk menentukan HAT dan LAT.
+- Hourly prediction over 6,800 days (± 18.6 years, one nodal cycle), refined to 1-minute steps around the peaks.
 
-**9. Panduan & proteksi (`Petunjuk`)**
-- Penjelasan metode, langkah kerja, peran tiap skema/tabel, serta asumsi dan batasan.
-- Sel kuning = isian pengguna; sel lain berisi rumus dan dikunci (kata sandi proteksi tercantum di sheet `Petunjuk`).
+**9. Guide & protection (`Guide`)**
+- Explains the method, the workflow, the role of each scheme/table, and the assumptions and limitations.
+- Yellow cells are for user input; all other cells contain locked formulas (the protection password is given in the `Guide` sheet).
 
-## Cara pakai singkat
+## Quick start
 
-1. Lakukan QC data pasut Anda (outlier, celah, pergeseran palem, kesalahan waktu).
-2. Isi metadata dan tempel data per jam di `1_Input`.
-3. Pastikan status QC berbunyi *DATA LENGKAP & SIAP DIHITUNG*.
-4. Baca hasil di `4_Hasil` dan `6_Validasi`; atur prediksi di `5_Prediksi`.
+1. QC your tidal record (outliers, gaps, staff shifts, timing errors).
+2. Fill in the metadata and paste the hourly data in `1_Input`.
+3. Make sure the QC status reads *DATA COMPLETE & READY TO COMPUTE*.
+4. Read the results in `4_Results` and `6_Validation`; set up a prediction in `5_Prediction`.
 
-## Asumsi & batasan
+## Assumptions & limitations
 
-- Jam data dianggap waktu lokal dengan zona yang sama di seluruh data; fase g mengacu pada zona itu.
-- S2–K2 dan K1–P1 tidak terpisahkan oleh data, sehingga K2 dan P1 diturunkan dengan rasio setimbang.
-- Admiralty adalah metode pendekatan: M2, K1, S2, O1 biasanya akurat beberapa persen; N2, M4, MS4 lebih kasar. Untuk data lebih dari 1 bulan, pertimbangkan analisis kuadrat terkecil.
-- HAT/LAT dihitung dari 9 konstituen, sehingga cenderung sedikit lebih kecil daripada nilai resmi dari analisis panjang.
-- Rumus tanggal berlaku 1 Maret 1900 – 28 Februari 2100.
-- Data yang terisi hanya contoh (Mangaran 15–29 Okt 2005 untuk 15 piantan; data uji 1985 untuk 29 piantan). Ganti dengan data Anda.
+- Data hours are taken as local time in one zone throughout; the phases g refer to that zone.
+- S2–K2 and K1–P1 cannot be separated by a 15- or 29-day record, so K2 and P1 are derived with equilibrium ratios.
+- Admiralty is an approximate method: M2, K1, S2, O1 are usually accurate to a few percent; N2, M4, MS4 are rougher. For records longer than 1 month, consider least-squares analysis.
+- HAT/LAT are computed from 9 constituents, so they tend to be slightly smaller than official values from long-term analysis.
+- Date formulas are valid from 1 March 1900 to 28 February 2100.
+- The data filled in are examples only (Mangaran, 15–29 Oct 2005 for 15 days; a 1985 test record for 29 days). Replace them with your own data.
